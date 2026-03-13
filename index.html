@@ -22,7 +22,9 @@
                 <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="destinations.html">Destinations</a></li>
                 <li><a href="packages.html">Packages</a></li>
+                <li><a href="bookings.html">My Bookings</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li id="nav-auth-container"></li>
             </ul>
             <div class="theme-toggle" id="theme-toggle">
                 <i class="fa-solid fa-moon"></i>
@@ -37,8 +39,7 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <img src="images/photo-1506929562872-bb421503ef21.jpg"
-            alt="Beautiful tropical beach" class="hero-img">
+        <img src="images/photo-1506929562872-bb421503ef21.jpg" alt="Beautiful tropical beach" class="hero-img">
         <div class="hero-content">
             <h1>Discover the World with Us</h1>
             <p>Experience curated travel adventures that turn your wildest dreams into unforgettable memories. Premium
@@ -81,6 +82,54 @@
         </div>
     </section>
 
+    <!-- Deal of the Month -->
+    <section class="section-padding spotlight-section">
+        <div class="spotlight-card fade-in-up">
+            <div class="spotlight-img">
+                <img src="images/maldives_spotlight.png" alt="Maldives Spotlight">
+            </div>
+            <div class="spotlight-content">
+                <span class="badge">Deal of the Month</span>
+                <h2>Maldives Island Retreat</h2>
+                <p>Limited time offer! Book your 7-day overwater bungalow stay and get a complimentary sunset dinner
+                    cruise and $200 spa credit.</p>
+                <div class="spotlight-price">
+                    <span class="old-price">PKR 750,000</span>
+                    <span class="new-price">PKR 650,000 / pp</span>
+                </div>
+                <a href="contact.html?package=Maldives%20Island%20Retreat" class="btn">Claim Offer</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendation: Featured Video Section -->
+    <section class="video-section">
+        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2021&auto=format&fit=crop"
+            class="video-bg" alt="Travel Background">
+        <div class="video-content fade-in-up">
+            <h2>Experience The Adventure</h2>
+            <p style="max-width: 600px; margin: 0 auto 30px; font-size: 1.2rem;">Don't just travel. Live the story
+                you'll tell for a lifetime.</p>
+            <a href="packages.html" class="btn"><i class="fa-solid fa-play" style="margin-right: 10px;"></i> Watch Our
+                Story</a>
+        </div>
+    </section>
+
+    <!-- Recommendation: Partner Showcase -->
+    <section class="partner-bar">
+        <div class="partner-track">
+            <div class="partner-logo"><i class="fa-solid fa-plane"></i> Emirates</div>
+            <div class="partner-logo"><i class="fa-solid fa-hotel"></i> Marriott</div>
+            <div class="partner-logo"><i class="fa-solid fa-earth-americas"></i> National Geographic</div>
+            <div class="partner-logo"><i class="fa-solid fa-shield-halved"></i> Global Travel Insurance</div>
+            <div class="partner-logo"><i class="fa-solid fa-car-side"></i> Hertz</div>
+            <!-- Duplicate for seamless loop -->
+            <div class="partner-logo"><i class="fa-solid fa-plane"></i> Emirates</div>
+            <div class="partner-logo"><i class="fa-solid fa-hotel"></i> Marriott</div>
+            <div class="partner-logo"><i class="fa-solid fa-earth-americas"></i> National Geographic</div>
+        </div>
+    </section>
+
     <!-- Popular Destinations Preview -->
     <section class="section-padding">
         <div class="section-header fade-in-up">
@@ -91,8 +140,7 @@
             <!-- Dest 1 -->
             <div class="card fade-in-up" style="transition-delay: 0.1s">
                 <div class="img-wrapper">
-                    <img src="images/photo-1493976040374-85c8e12f0c0e.jpg"
-                        alt="Kyoto, Japan" class="card-img">
+                    <img src="images/photo-1493976040374-85c8e12f0c0e.jpg" alt="Kyoto, Japan" class="card-img">
                 </div>
                 <div class="card-content">
                     <h3>Kyoto, Japan</h3>
@@ -107,8 +155,7 @@
             <!-- Dest 2 -->
             <div class="card fade-in-up" style="transition-delay: 0.2s">
                 <div class="img-wrapper">
-                    <img src="images/photo-1570077188670-e3a8d69ac5f1.jpg"
-                        alt="Santorini, Greece" class="card-img">
+                    <img src="images/photo-1570077188670-e3a8d69ac5f1.jpg" alt="Santorini, Greece" class="card-img">
                 </div>
                 <div class="card-content">
                     <h3>Santorini, Greece</h3>
@@ -123,8 +170,7 @@
             <!-- Dest 3 -->
             <div class="card fade-in-up" style="transition-delay: 0.3s">
                 <div class="img-wrapper">
-                    <img src="images/photo-1531366936303-3ca6b4eebca8.jpg"
-                        alt="Swiss Alps" class="card-img">
+                    <img src="images/photo-1531366936303-3ca6b4eebca8.jpg" alt="Swiss Alps" class="card-img">
                 </div>
                 <div class="card-content">
                     <h3>Swiss Alps, Switzerland</h3>
@@ -133,6 +179,70 @@
                         <span><i class="fa-solid fa-star"></i> 5.0</span>
                         <a href="destinations.html" class="btn" style="padding: 8px 16px; font-size: 0.9rem;">View
                             More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="features-section section-padding">
+        <div class="section-header fade-in-up">
+            <h2>What Our Travelers Say</h2>
+            <p>Real stories from people who explored the world with HamSafar.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-box fade-in-up" style="transition-delay: 0.1s">
+                <div class="testimonial-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The Maldives retreat was beyond my expectations. Everything from the
+                    flights to the overwater villa was perfectly organized. HamSafar really knows premium travel."</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?u=1" alt="Sarah J.">
+                    <div>
+                        <h4>Sarah Jenkins</h4>
+                        <span>London, UK</span>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-box fade-in-up" style="transition-delay: 0.2s">
+                <div class="testimonial-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Our family tour through Italy was seamless. The local guides were so
+                    knowledgeable, and the hotels were centrally located. Best vacation we've ever had!"</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?u=2" alt="Mark T.">
+                    <div>
+                        <h4>Mark Thompson</h4>
+                        <span>New York, USA</span>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-box fade-in-up" style="transition-delay: 0.3s">
+                <div class="testimonial-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p class="testimonial-text">"I've used many travel agencies before, but the support I received from
+                    HamSafar when our flight was delayed was incredible. They rebooked everything in minutes."</p>
+                <div class="testimonial-author">
+                    <img src="https://i.pravatar.cc/100?u=3" alt="Elena R.">
+                    <div>
+                        <h4>Elena Rodriguez</h4>
+                        <span>Madrid, Spain</span>
                     </div>
                 </div>
             </div>
@@ -186,7 +296,18 @@
     </footer>
 
     <script src="js/script.js"></script>
+
+    <!-- Floating Chat Widget -->
+    <div class="chat-widget" id="chat-widget">
+        <i class="fa-solid fa-comment-dots"></i>
+        <div class="chat-tooltip">Need help planning? Chat with us!</div>
+    </div>
+
+    <script>
+        document.getElementById('chat-widget').addEventListener('click', () => {
+            alert('Connecting you with a travel consultant... (Simulation)');
+        });
+    </script>
 </body>
 
 </html>
-

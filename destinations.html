@@ -22,7 +22,9 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="destinations.html" class="active">Destinations</a></li>
                 <li><a href="packages.html">Packages</a></li>
+                <li><a href="bookings.html">My Bookings</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li id="nav-auth-container"></li>
             </ul>
             <div class="theme-toggle" id="theme-toggle">
                 <i class="fa-solid fa-moon"></i>
@@ -37,8 +39,7 @@
 
     <!-- Page Hero Section -->
     <section class="hero page-hero">
-        <img src="images/photo-1476514525535-07fb3b4ae5f1.jpg"
-            alt="Beautiful landscape" class="hero-img">
+        <img src="images/photo-1476514525535-07fb3b4ae5f1.jpg" alt="Beautiful landscape" class="hero-img">
         <div class="hero-content">
             <h1>Explore All Destinations</h1>
             <p>From tropical beaches to magnificent alpine mountains, explore the world's most incredible places.</p>
@@ -55,8 +56,7 @@
             <!-- Dest 1 -->
             <div class="card fade-in-up" style="transition-delay: 0.1s">
                 <div class="img-wrapper">
-                    <img src="images/photo-1493976040374-85c8e12f0c0e.jpg"
-                        alt="Kyoto, Japan" class="card-img">
+                    <img src="images/photo-1493976040374-85c8e12f0c0e.jpg" alt="Kyoto, Japan" class="card-img">
                 </div>
                 <div class="card-content">
                     <h3>Kyoto, Japan</h3>
@@ -71,8 +71,7 @@
             <!-- Dest 2 -->
             <div class="card fade-in-up" style="transition-delay: 0.2s">
                 <div class="img-wrapper">
-                    <img src="images/photo-1570077188670-e3a8d69ac5f1.jpg"
-                        alt="Santorini, Greece" class="card-img">
+                    <img src="images/photo-1570077188670-e3a8d69ac5f1.jpg" alt="Santorini, Greece" class="card-img">
                 </div>
                 <div class="card-content">
                     <h3>Santorini, Greece</h3>
@@ -87,8 +86,7 @@
             <!-- Dest 3 -->
             <div class="card fade-in-up" style="transition-delay: 0.3s">
                 <div class="img-wrapper">
-                    <img src="images/photo-1531366936303-3ca6b4eebca8.jpg"
-                        alt="Swiss Alps" class="card-img">
+                    <img src="images/photo-1531366936303-3ca6b4eebca8.jpg" alt="Swiss Alps" class="card-img">
                 </div>
                 <div class="card-content">
                     <h3>Swiss Alps, Switzerland</h3>
@@ -103,8 +101,7 @@
             <!-- Dest 4 -->
             <div class="card fade-in-up" style="transition-delay: 0.4s">
                 <div class="img-wrapper">
-                    <img src="images/photo-1499856871958-5b9627545d1a.jpg"
-                        alt="Paris, France" class="card-img">
+                    <img src="images/photo-1499856871958-5b9627545d1a.jpg" alt="Paris, France" class="card-img">
                 </div>
                 <div class="card-content">
                     <h3>Paris, France</h3>
@@ -119,8 +116,7 @@
             <!-- Dest 5 -->
             <div class="card fade-in-up" style="transition-delay: 0.5s">
                 <div class="img-wrapper">
-                    <img src="images/photo-1514282401047-d79a71a590e8.jpg"
-                        alt="Maldives" class="card-img">
+                    <img src="images/photo-1514282401047-d79a71a590e8.jpg" alt="Maldives" class="card-img">
                 </div>
                 <div class="card-content">
                     <h3>Maldives</h3>
@@ -136,8 +132,7 @@
             <!-- Dest 6 -->
             <div class="card fade-in-up" style="transition-delay: 0.6s">
                 <div class="img-wrapper">
-                    <img src="images/photo-1587595431973-160d0d94add1.jpg"
-                        alt="Machu Picchu, Peru" class="card-img">
+                    <img src="images/photo-1587595431973-160d0d94add1.jpg" alt="Machu Picchu, Peru" class="card-img">
                 </div>
                 <div class="card-content">
                     <h3>Machu Picchu, Peru</h3>
@@ -199,7 +194,18 @@
     </footer>
 
     <script src="js/script.js"></script>
+
+    <!-- Floating Chat Widget -->
+    <div class="chat-widget" id="chat-widget">
+        <i class="fa-solid fa-comment-dots"></i>
+        <div class="chat-tooltip">Need help planning? Chat with us!</div>
+    </div>
+
+    <script>
+        document.getElementById('chat-widget').addEventListener('click', () => {
+            alert('Connecting you with a travel consultant... (Simulation)');
+        });
+    </script>
 </body>
 
 </html>
-
