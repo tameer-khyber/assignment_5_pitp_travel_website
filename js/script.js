@@ -190,7 +190,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!container) return;
 
         if (isUserLoggedIn()) {
-            container.innerHTML = `<a href="#" class="btn logout-btn" style="padding: 8px 18px; font-size: 0.85rem; background: var(--accent);">Logout</a>`;
+            const email = localStorage.getItem('user_email') || 'User';
+            const nameMatch = email.split('@')[0];
+            const name = nameMatch.charAt(0).toUpperCase() + nameMatch.slice(1);
+
+            container.innerHTML = `
+                <div class="nav-profile">
+                    <div class="profile-icon"><i class="fa-solid fa-user"></i></div>
+                    <span class="profile-name" style="font-size: 0.95rem;">${name}</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
+                    <div class="profile-dropdown">
+                        <a href="bookings.html"><i class="fa-solid fa-book-open"></i> My Bookings</a>
+                        <a href="#" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+            `;
             const logoutBtn = container.querySelector('.logout-btn');
             logoutBtn.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -250,7 +264,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 travelDate: dateInput ? dateInput.value : 'TBD',
                 package: pkgInput.value,
                 message: messageInput.value,
-                date: new Date().toLocaleDateString()
+                date: new Date().toLocaleDateString(),
+                status: 'Pending'
             };
 
             let bookings = JSON.parse(localStorage.getItem('travel_bookings')) || [];
@@ -296,4 +311,46 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 1500);
         });
     });
+
+    // 10. Search and Filter Packages
+    const packageSearch = document.getElementById('package-search');
+    const priceFilter = document.getElementById('price-filter');
+    const packagesGrid = document.getElementById('packages-grid');
+
+    if (packagesGrid && (packageSearch || priceFilter)) {
+        const packageCards = packagesGrid.querySelectorAll('.card');
+
+        const filterPackages = () => {
+            const searchTerm = packageSearch ? packageSearch.value.toLowerCase() : '';
+            const maxPrice = priceFilter ? priceFilter.value : 'all';
+
+            packageCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const desc = card.querySelector('p').textContent.toLowerCase();
+                const priceText = card.querySelector('.price-tag').textContent;
+
+                // e.g "PKR 350,000 / pp" -> 350000
+                const price = parseInt(priceText.replace(/[^0-9]/g, ''), 10);
+
+                let show = true;
+
+                // Search term matching
+                if (searchTerm && !title.includes(searchTerm) && !desc.includes(searchTerm)) {
+                    show = false;
+                }
+
+                // Price matching
+                if (maxPrice === 'under500k' && price >= 500000) {
+                    show = false;
+                } else if (maxPrice === 'over500k' && price < 500000) {
+                    show = false;
+                }
+
+                card.style.display = show ? 'block' : 'none';
+            });
+        };
+
+        if (packageSearch) packageSearch.addEventListener('input', filterPackages);
+        if (priceFilter) priceFilter.addEventListener('change', filterPackages);
+    }
 });

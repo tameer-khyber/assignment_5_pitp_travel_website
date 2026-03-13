@@ -52,7 +52,27 @@
             <h2>Our Top Rated Packages</h2>
             <p>Pick the perfect bundled experience for your next vacation.</p>
         </div>
-        <div class="grid">
+
+        <!-- Search and Filter Bar -->
+        <div class="package-filters fade-in-up"
+            style="margin-bottom: 40px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <div class="form-group" style="margin-bottom: 0; min-width: 300px; flex: 1; max-width: 500px;">
+                <input type="text" id="package-search" placeholder="Search destinations, packages..."
+                    style="padding: 12px 20px; border-radius: 30px; border: 1px solid #ddd; width: 100%; outline: none;"
+                    class="filter-input">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <select id="price-filter"
+                    style="padding: 12px 20px; border-radius: 30px; border: 1px solid #ddd; outline: none; cursor: pointer; width: 100%; min-width: 200px;"
+                    class="filter-input">
+                    <option value="all">All Prices</option>
+                    <option value="under500k">Under PKR 500,000</option>
+                    <option value="over500k">Over PKR 500,000</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid" id="packages-grid">
             <!-- Package 1 -->
             <div class="card fade-in-up" style="transition-delay: 0.1s">
                 <div class="price-tag">PKR 350,000 / pp</div>
