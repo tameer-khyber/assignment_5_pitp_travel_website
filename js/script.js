@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Sticky Navbar Background on Scroll
     window.addEventListener('scroll', () => {
+        if (!header) return;
         if (window.scrollY > 50) {
             header.classList.add('scrolled');
         } else {
@@ -32,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Handle initial load scroll position
-    if (window.scrollY > 50) {
+    if (header && window.scrollY > 50) {
         header.classList.add('scrolled');
     }
 
@@ -97,4 +98,202 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('theme', theme);
         });
     }
+
+    // 8. Toast Notification System
+    window.showToast = (message, type = 'info') => {
+        let container = document.querySelector('.toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.className = 'toast-container';
+            document.body.appendChild(container);
+        }
+
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+
+        const icons = {
+            success: 'fa-circle-check',
+            error: 'fa-circle-xmark',
+            info: 'fa-circle-info'
+        };
+
+        toast.innerHTML = `
+            <i class="fa-solid ${icons[type] || icons.info}"></i>
+            <div class="toast-content">
+                <div class="toast-message">${message}</div>
+            </div>
+            <div class="toast-progress"></div>
+        `;
+
+        container.appendChild(toast);
+
+        // Trigger animation
+        setTimeout(() => toast.classList.add('show'), 10);
+
+        // Auto remove
+        setTimeout(() => {
+            toast.classList.add('hide');
+            setTimeout(() => toast.remove(), 500);
+        }, 5000);
+    };
+
+    // Replace previous alerts with Toasts
+    const chatWidget = document.getElementById('chat-widget');
+    if (chatWidget) {
+        // Redefining the listener to use Toast
+        chatWidget.onclick = () => {
+            showToast('Connecting you with a travel consultant...', 'info');
+        };
+    }
+
+    // 6. Handle Package Selection from URL (Restored)
+    const urlParams = new URLSearchParams(window.location.search);
+    const selectedPackage = urlParams.get('package');
+    const subjectInput = document.getElementById('subject-input');
+
+    if (selectedPackage && subjectInput) {
+        subjectInput.value = selectedPackage;
+    }
+
+    // Auto-fill Email if logged in
+    const userEmail = localStorage.getItem('user_email');
+    const emailInput = document.getElementById('email-address');
+    if (userEmail && emailInput) {
+        emailInput.value = userEmail;
+    }
+
+    // 7. Global Auth Guard for Booking Links
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a');
+        if (link && link.getAttribute('href')?.includes('package=')) {
+            if (!isUserLoggedIn()) {
+                e.preventDefault();
+                showToast('Please login to process your booking.', 'info');
+
+                // Construct redirect URL
+                const href = link.getAttribute('href');
+                const pkgMatch = href.match(/package=([^&]*)/);
+                const pkg = pkgMatch ? pkgMatch[1] : '';
+
+                setTimeout(() => {
+                    window.location.href = `login.html?redirect=contact.html&package=${pkg}`;
+                }, 1200);
+            }
+        }
+    });
+
+    // 9. Auth Logic & Guards
+    const isUserLoggedIn = () => localStorage.getItem('user_auth') === 'true';
+
+    const renderAuthButtons = () => {
+        const container = document.getElementById('nav-auth-container');
+        if (!container) return;
+
+        if (isUserLoggedIn()) {
+            container.innerHTML = `<a href="#" class="btn logout-btn" style="padding: 8px 18px; font-size: 0.85rem; background: var(--accent);">Logout</a>`;
+            const logoutBtn = container.querySelector('.logout-btn');
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('user_auth');
+                localStorage.removeItem('user_email');
+                showToast('Logged out successfully.', 'info');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            });
+        } else {
+            container.innerHTML = `<a href="login.html" class="btn" style="padding: 8px 18px; font-size: 0.85rem;">Login</a>`;
+        }
+    };
+
+    renderAuthButtons();
+
+    // Guard for Bookings Page
+    if (window.location.pathname.includes('bookings.html')) {
+        if (!isUserLoggedIn()) {
+            window.location.href = 'login.html?redirect=bookings.html';
+        }
+    }
+
+    // Guard for Booking Form Submission (contact.html)
+    const bookingForm = document.getElementById('booking-form');
+    if (bookingForm) {
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!isUserLoggedIn()) {
+                showToast('Please login to process your booking.', 'info');
+                setTimeout(() => {
+                    const currentPkg = document.getElementById('subject-input')?.value || '';
+                    window.location.href = `login.html?redirect=contact.html&package=${encodeURIComponent(currentPkg)}`;
+                }, 1500);
+                return;
+            }
+
+            // ... (capture logic remains same)
+            const nameInput = document.getElementById('full-name');
+            const emailInput = document.getElementById('email-address');
+            const phoneInput = document.getElementById('phone-number');
+            const travelersInput = document.getElementById('traveler-count');
+            const dateInput = document.getElementById('travel-date');
+            const pkgInput = document.getElementById('subject-input');
+            const messageInput = document.getElementById('message-content');
+
+            if (!nameInput || !emailInput || !pkgInput || !messageInput) return;
+
+            const booking = {
+                id: Date.now(),
+                name: nameInput.value,
+                email: emailInput.value,
+                phone: phoneInput ? phoneInput.value : 'N/A',
+                travelers: travelersInput ? travelersInput.value : '1',
+                travelDate: dateInput ? dateInput.value : 'TBD',
+                package: pkgInput.value,
+                message: messageInput.value,
+                date: new Date().toLocaleDateString()
+            };
+
+            let bookings = JSON.parse(localStorage.getItem('travel_bookings')) || [];
+            bookings.unshift(booking);
+            localStorage.setItem('travel_bookings', JSON.stringify(bookings));
+
+            showToast('Booking request sent successfully!', 'success');
+
+            setTimeout(() => {
+                window.location.href = 'bookings.html';
+            }, 1000);
+        });
+    }
+
+    // Mockup Auth Handling for login/signup pages
+    const authForms = document.querySelectorAll('.auth-form');
+    authForms.forEach(form => {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const type = form.id === 'login-form' ? 'logged in' : 'signed up';
+            showToast(`Successfully ${type}!`, 'success');
+            localStorage.setItem('user_auth', 'true');
+
+            // Capture and store email
+            const emailInput = form.querySelector('input[type="email"]');
+            if (emailInput) {
+                localStorage.setItem('user_email', emailInput.value);
+            }
+
+            // Check for redirect parameter
+            const params = new URLSearchParams(window.location.search);
+            const redirect = params.get('redirect');
+            const pkg = params.get('package');
+
+            setTimeout(() => {
+                if (redirect) {
+                    let url = redirect;
+                    if (pkg) url += `?package=${encodeURIComponent(pkg)}`;
+                    window.location.href = url;
+                } else {
+                    window.location.href = 'index.html';
+                }
+            }, 1500);
+        });
+    });
 });

@@ -22,7 +22,9 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="destinations.html">Destinations</a></li>
                 <li><a href="packages.html">Packages</a></li>
+                <li><a href="bookings.html">My Bookings</a></li>
                 <li><a href="contact.html" class="active">Contact</a></li>
+                <li id="nav-auth-container"></li>
             </ul>
             <div class="theme-toggle" id="theme-toggle">
                 <i class="fa-solid fa-moon"></i>
@@ -37,8 +39,7 @@
 
     <!-- Page Hero Section -->
     <section class="hero page-hero">
-        <img src="images/photo-1523731407965-2430cd12f5e4.jpg"
-            alt="Contact Us" class="hero-img">
+        <img src="images/photo-1523731407965-2430cd12f5e4.jpg" alt="Contact Us" class="hero-img">
         <div class="hero-content">
             <h1>Get in Touch</h1>
             <p>Our travel experts are ready to help you plan your next amazing adventure.</p>
@@ -79,20 +80,37 @@
 
             <div class="contact-form">
                 <h3>Send Us A Message</h3>
-                <form action="#" method="POST">
-                    <div class="form-group">
-                        <input type="text" placeholder="Full Name" required>
+                <form id="booking-form">
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <input type="text" id="full-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email-address" placeholder="Email Address" required>
+                        </div>
+                    </div>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <input type="tel" id="phone-number" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="number" id="traveler-count" placeholder="Number of Travelers" min="1" required>
+                        </div>
                     </div>
                     <div class="form-group">
-                        <input type="email" placeholder="Email Address" required>
+                        <label
+                            style="display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-light);">Preferred
+                            Travel Date</label>
+                        <input type="date" id="travel-date" required>
                     </div>
                     <div class="form-group">
-                        <input type="text" placeholder="Subject / Package Name" required>
+                        <input type="text" id="subject-input" placeholder="Subject / Package Name" required>
                     </div>
                     <div class="form-group">
-                        <textarea placeholder="Write your message here..." required></textarea>
+                        <textarea id="message-content" placeholder="Any special requests or messages?"
+                            required></textarea>
                     </div>
-                    <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                    <button type="submit" class="btn" style="width: 100%;">Send Booking Request</button>
                 </form>
             </div>
         </div>
@@ -145,7 +163,18 @@
     </footer>
 
     <script src="js/script.js"></script>
+
+    <!-- Floating Chat Widget -->
+    <div class="chat-widget" id="chat-widget">
+        <i class="fa-solid fa-comment-dots"></i>
+        <div class="chat-tooltip">Need help planning? Chat with us!</div>
+    </div>
+
+    <script>
+        document.getElementById('chat-widget').addEventListener('click', () => {
+            alert('Connecting you with a travel consultant... (Simulation)');
+        });
+    </script>
 </body>
 
 </html>
-

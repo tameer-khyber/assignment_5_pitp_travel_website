@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | HamSafar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F4F6F9;
+            /* Explicit light grey for light mode */
+            padding: 20px;
+            transition: background 0.4s ease;
+        }
+
+        body.dark-mode .auth-container {
+            background: #060d1a !important;
+        }
+
+        .auth-card {
+            background: #FFFFFF;
+            /* Bright white for light mode */
+            max-width: 450px;
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            padding: 50px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        body.dark-mode .auth-card {
+            background: #112240;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .auth-card h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #0A192F;
+        }
+
+        body.dark-mode .auth-card h2 {
+            color: #CCD6F6;
+        }
+
+        .auth-card p {
+            color: #555555;
+            margin-bottom: 35px;
+        }
+
+        body.dark-mode .auth-card p {
+            color: #8892B0;
+        }
+
+        .social-auth {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #0A192F;
+            transition: var(--transition);
+            cursor: pointer;
+            background: #fff;
+        }
+
+        body.dark-mode .social-btn {
+            background: #1A3050;
+            border-color: #314d7c;
+            color: #CCD6F6;
+        }
+
+        .social-btn:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .divider {
+            position: relative;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #eee;
+        }
+
+        body.dark-mode .divider::before {
+            background: #314d7c;
+        }
+
+        .divider span {
+            position: relative;
+            background: #FFFFFF;
+            padding: 0 15px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .divider span {
+            background: #112240;
+        }
+
+        .auth-footer {
+            margin-top: 30px;
+            font-size: 0.95rem;
+            color: #555555;
+        }
+
+        body.dark-mode .auth-footer {
+            color: #8892B0;
+        }
+
+        .auth-footer a {
+            color: var(--secondary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Input overrides for auth pages to ensure contrast */
+        .auth-card .form-group input {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            color: #222;
+        }
+
+        body.dark-mode .auth-card .form-group input {
+            background: #0F2A4A;
+            border-color: #1F4068;
+            color: #CCD6F6;
+        }
+
+        body.dark-mode .logo {
+            color: #E6F1FF !important;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+    </style>
+</head>
+
+<body class="light-mode"> <!-- Explicit starting class -->
+    <div class="theme-toggle" id="theme-toggle"
+        style="position: fixed; top: 20px; right: 20px; color: var(--secondary); cursor: pointer; z-index: 1000; font-size: 1.5rem;">
+        <i class="fa-solid fa-moon"></i>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card fade-in-up appear">
+            <a href="index.html" class="logo"
+                style="justify-content: center; margin-bottom: 30px; color: #0A192F; font-size: 2.2rem; text-decoration: none; font-family: 'Playfair Display', serif;">
+                <i class="fa-solid fa-compass"></i><span>HamSafar.</span>
+            </a>
+            <h2>Welcome Back</h2>
+            <p>Sign in to unlock your premium travel dashboard.</p>
+
+            <div class="social-auth">
+                <div class="social-btn"><i class="fa-brands fa-google"></i></div>
+                <div class="social-btn"><i class="fa-brands fa-facebook-f"></i></div>
+                <div class="social-btn"><i class="fa-brands fa-apple"></i></div>
+            </div>
+
+            <div class="divider"><span>Or continue with email</span></div>
+
+            <form class="auth-form" id="login-form">
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <div style="text-align: right; margin-bottom: 25px;">
+                    <a href="#" style="color: var(--secondary); font-size: 0.85rem; text-decoration: none;">Forgot
+                        Password?</a>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Log In</button>
+            </form>
+
+            <div class="auth-footer">
+                New to HamSafar? <a href="signup.html">Join for Free</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

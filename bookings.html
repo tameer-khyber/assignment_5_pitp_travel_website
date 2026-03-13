@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | HamSafar</title>
+    <!-- Use FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .bookings-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .booking-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .booking-card:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .booking-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+        .booking-details {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .booking-details span i {
+            margin-right: 5px;
+            color: var(--secondary);
+        }
+
+        .btn-delete {
+            background-color: var(--accent);
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .booking-card {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-delete {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="solid-nav">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-compass"></i><span>HamSafar.</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="bookings.html" class="active">My Bookings</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="nav-auth-container"></li>
+            </ul>
+            <div class="theme-toggle" id="theme-toggle">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Hero Section -->
+    <section class="hero page-hero" style="height: 40vh;">
+        <img src="images/photo-1436491865332-7a61a109cc05.jpg" alt="My Bookings" class="hero-img">
+        <div class="hero-content">
+            <h1>My Bookings</h1>
+            <p>Manage your upcoming adventures and travel plans.</p>
+        </div>
+    </section>
+
+    <!-- Bookings List -->
+    <section class="section-padding">
+        <div class="bookings-container" id="bookings-list">
+            <!-- Bookings will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HamSafar Travel Agency. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const listContainer = document.getElementById('bookings-list');
+
+            function renderBookings() {
+                const bookings = JSON.parse(localStorage.getItem('travel_bookings')) || [];
+
+                if (bookings.length === 0) {
+                    listContainer.innerHTML = `
+                        <div class="empty-state fade-in-up" style="padding: 100px 20px;">
+                            <i class="fa-solid fa-cloud-sun" style="font-size: 5rem; margin-bottom: 30px; color: var(--secondary); opacity: 0.5;"></i>
+                            <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Your Journey Awaits</h2>
+                            <p style="color: var(--text-light); font-size: 1.1rem; max-width: 500px; margin: 0 auto 30px;">It looks like you haven't planned any trips yet. Discover our premium destinations and start your adventure today.</p>
+                            <a href="packages.html" class="btn">Browse All Packages</a>
+                        </div>
+                    `;
+                } else {
+                    listContainer.innerHTML = bookings.map(b => `
+                    <div class="booking-card fade-in-up">
+                        <div class="booking-info">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                                <h3>${b.package}</h3>
+                                <span class="badge" style="background: var(--secondary); color: white; padding: 5px 12px; border-radius: 15px; font-size: 0.8rem;">PKR ${b.travelers > 1 ? 'Group' : 'Solo'}</span>
+                            </div>
+                            <div class="booking-details">
+                                <span><i class="fa-solid fa-user"></i> ${b.name} (${b.travelers} Travelers)</span>
+                                <span><i class="fa-solid fa-plane-departure"></i> Starts: ${b.travelDate}</span>
+                                <span><i class="fa-solid fa-phone"></i> ${b.phone}</span>
+                                <span><i class="fa-solid fa-envelope"></i> ${b.email}</span>
+                            </div>
+                            <p style="margin-top: 15px; font-size: 0.9rem; color: var(--text-light); border-left: 3px solid var(--secondary); padding-left: 15px; font-style: italic;">"${b.message}"</p>
+                            <div style="margin-top: 10px; font-size: 0.8rem; color: #999;">Submitted on ${b.date}</div>
+                        </div>
+                        <button class="btn btn-delete" onclick="deleteBooking(${b.id})">Cancel Booking</button>
+                    </div>
+                `).join('');
+                }
+
+                // Trigger animations for all elements inside container
+                setTimeout(() => {
+                    const faders = listContainer.querySelectorAll('.fade-in-up');
+                    faders.forEach(f => f.classList.add('appear'));
+                }, 100);
+            }
+
+            window.deleteBooking = (id) => {
+                if (confirm('Are you sure you want to cancel this booking?')) {
+                    let bookings = JSON.parse(localStorage.getItem('travel_bookings')) || [];
+                    bookings = bookings.filter(b => b.id !== id);
+                    localStorage.setItem('travel_bookings', JSON.stringify(bookings));
+                    renderBookings();
+                }
+            };
+
+            renderBookings();
+        });
+    </script>
+</body>
+
+</html>
