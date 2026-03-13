@@ -1137,3 +1137,89 @@ body.dark-mode .partner-bar {
 body.dark-mode .partner-logo {
   color: #444;
 }
+
+/* User Profile Dropdown */
+.nav-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 500;
+}
+
+header.scrolled .nav-profile,
+header.solid-nav .nav-profile {
+  color: var(--primary);
+}
+
+.nav-profile .profile-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--secondary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 15px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 200px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.nav-profile:hover .profile-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.profile-dropdown a {
+  padding: 12px 20px;
+  color: var(--text-main) !important;
+  text-decoration: none;
+  font-size: 0.95rem !important;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-dropdown a:hover {
+  background: var(--gray-bg);
+  color: var(--secondary) !important;
+}
+
+.profile-dropdown a::after {
+  display: none !important;
+}
+
+.profile-dropdown .logout-btn {
+  border-top: 1px solid #eee;
+  color: var(--accent) !important;
+}
+
+.profile-dropdown .logout-btn:hover {
+  background: rgba(255, 107, 107, 0.1);
+}
+
+body.dark-mode .profile-dropdown .logout-btn {
+  border-top-color: #1f4068;
+}

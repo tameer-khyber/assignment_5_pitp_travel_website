@@ -139,7 +139,11 @@
             const listContainer = document.getElementById('bookings-list');
 
             function renderBookings() {
-                const bookings = JSON.parse(localStorage.getItem('travel_bookings')) || [];
+                let allBookings = JSON.parse(localStorage.getItem('travel_bookings')) || [];
+                const userEmail = localStorage.getItem('user_email');
+
+                // Filter bookings by current user email
+                const bookings = allBookings.filter(b => b.email === userEmail);
 
                 if (bookings.length === 0) {
                     listContainer.innerHTML = `
@@ -156,7 +160,10 @@
                         <div class="booking-info">
                             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
                                 <h3>${b.package}</h3>
-                                <span class="badge" style="background: var(--secondary); color: white; padding: 5px 12px; border-radius: 15px; font-size: 0.8rem;">PKR ${b.travelers > 1 ? 'Group' : 'Solo'}</span>
+                                <div>
+                                    <span class="badge" style="background: ${b.status === 'Confirmed' ? '#2ecc71' : b.status === 'Completed' ? '#3498db' : '#f39c12'}; color: white; padding: 5px 12px; border-radius: 15px; font-size: 0.8rem; margin-right: 10px;">${b.status || 'Pending'}</span>
+                                    <span class="badge" style="background: var(--secondary); color: white; padding: 5px 12px; border-radius: 15px; font-size: 0.8rem;">PKR ${b.travelers > 1 ? 'Group' : 'Solo'}</span>
+                                </div>
                             </div>
                             <div class="booking-details">
                                 <span><i class="fa-solid fa-user"></i> ${b.name} (${b.travelers} Travelers)</span>
